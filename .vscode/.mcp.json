@@ -1,0 +1,13 @@
+
+{
+  "mcpServers": {
+    "mysql-mcp-server": {
+      "type": "stdio",
+      "command": "D:\\MySQL-MCP-Server\\venv\\Scripts\\python.exe",
+      "args": [
+        "D:\\MySQL-MCP-Server\\main.py"
+      ],
+      "tools": ["*"]
+    }
+  }
+}
