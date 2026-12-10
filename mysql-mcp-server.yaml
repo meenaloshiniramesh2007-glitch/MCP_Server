@@ -1,0 +1,45 @@
+name: mysql-mcp-server
+title: MySQL Database MCP Server
+type: server
+image: mysql-mcp-server:1.0
+description: Custom Python MCP server for reading and inspecting a MySQL database.
+
+env:
+  - name: DB_HOST
+    value: host.docker.internal
+  - name: DB_PORT
+    value: "3306"
+  - name: DB_USER
+    value: "{{mysql-mcp-server.db_user}}"
+  - name: DB_NAME
+    value: "{{mysql-mcp-server.db_name}}"
+
+config:
+  - name: mysql-mcp-server
+    description: MySQL database connection settings.
+    type: object
+    properties:
+      db_user:
+        type: string
+        description: MySQL username
+      db_name:
+        type: string
+        description: MySQL database name
+    required:
+      - db_user
+      - db_name
+
+secrets:
+  - name: mysql-mcp-server.db_password
+    env: DB_PASSWORD
+    example: your_mysql_password
+
+tools:
+  - name: list_tables
+    description: List all tables in the MySQL database.
+  - name: describe_table
+    description: Show columns, data types and primary keys.
+  - name: read_data
+    description: Read records from a MySQL table.
+  - name: get_student_analytics
+    description: Get total, department-wise and year-wise student statistics.

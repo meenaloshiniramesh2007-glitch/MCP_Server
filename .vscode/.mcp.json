@@ -1,13 +1,16 @@
 
 {
-  "mcpServers": {
-    "mysql-mcp-server": {
+  "servers": {
+    "MCP_DOCKER": {
       "type": "stdio",
-      "command": "D:\\MySQL-MCP-Server\\venv\\Scripts\\python.exe",
+      "command": "docker",
       "args": [
-        "D:\\MySQL-MCP-Server\\main.py"
-      ],
-      "tools": ["*"]
+        "mcp",
+        "gateway",
+        "run",
+        "--profile",
+        "mysql_development"
+      ]
     }
   }
 }

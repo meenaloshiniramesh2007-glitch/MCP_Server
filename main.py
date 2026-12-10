@@ -52,7 +52,6 @@ def read_data(
     department: str = ""
 ) -> list:
     """Read records from a database table."""
-
     connection = get_connection()
     cursor = connection.cursor(dictionary=True)
 
@@ -100,6 +99,43 @@ def read_data(
         connection.close()
 
 
-# START SERVER - ALWAYS LAST
+@mcp.tool()
+def get_student_analytics() -> dict:
+    """Get total, department-wise and year-wise student statistics."""
+
+    connection = get_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute("SELECT COUNT(*) AS total_students FROM students")
+        total = cursor.fetchone()
+
+        cursor.execute("""
+            SELECT department, COUNT(*) AS student_count
+            FROM students
+            GROUP BY department
+            ORDER BY department
+        """)
+        department_stats = cursor.fetchall()
+
+        cursor.execute("""
+            SELECT year, COUNT(*) AS student_count
+            FROM students
+            GROUP BY year
+            ORDER BY year
+        """)
+        year_stats = cursor.fetchall()
+
+        return {
+            "total_students": total["total_students"],
+            "department_statistics": department_stats,
+            "year_statistics": year_stats
+        }
+
+    finally:
+        cursor.close()
+        connection.close()
+
+
 if __name__ == "__main__":
     mcp.run()
